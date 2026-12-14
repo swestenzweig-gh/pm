@@ -86,3 +86,13 @@ Unit tests use `jsdom` environment (configured in `vitest.config.ts`). `data-tes
 - When adding a login page (Part 4), add it as `src/app/login/page.tsx` — do not modify `page.tsx` until auth is wired.
 - When switching to static export (Part 3), set `output: 'export'` in `next.config.ts`. This disables API routes and server components — keep everything client-side (`"use client"`).
 - The `initialData` in `kanban.ts` is replaced by a real API call in Part 7; do not remove it before then.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
