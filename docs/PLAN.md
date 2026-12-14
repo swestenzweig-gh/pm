@@ -66,17 +66,17 @@ The NextJS app is statically built and served via FastAPI so the Kanban board is
 Users must log in with hardcoded credentials (`user` / `password`) to access the board. A logout action returns them to the login page.
 
 ### Tasks
-- [ ] Add `POST /api/login` endpoint: validates `{"username": "user", "password": "password"}`, returns a signed session token (httpOnly cookie)
-- [ ] Add `POST /api/logout` endpoint: clears the session cookie
-- [ ] Add FastAPI middleware/dependency to protect all non-auth routes; unauthenticated requests to `/api/*` return 401
-- [ ] Create a login page in the NextJS frontend (`src/app/login/page.tsx`)
-- [ ] Add auth guard: on load, check session; redirect to `/login` if not authenticated
-- [ ] Add a logout button to the Kanban board header
-- [ ] Wire frontend login form to `POST /api/login`; on success, navigate to `/`
-- [ ] Wire logout button to `POST /api/logout`; on success, navigate to `/login`
-- [ ] Backend unit tests: login success, login failure (wrong credentials), logout, protected route without session
-- [ ] Frontend unit tests: login form renders, shows error on bad credentials
-- [ ] E2E test: full login → board visible → logout → redirected to login
+- [x] Add `POST /api/login` endpoint: validates `{"username": "user", "password": "password"}`, returns a signed session token (httpOnly cookie)
+- [x] Add `POST /api/logout` endpoint: clears the session cookie
+- [x] Add FastAPI middleware/dependency to protect all non-auth routes; unauthenticated requests to `/api/*` return 401
+- [x] Create a login page in the NextJS frontend (`src/app/login/page.tsx`)
+- [x] Add auth guard: on load, check session; redirect to `/login` if not authenticated
+- [x] Add a logout button to the Kanban board header
+- [x] Wire frontend login form to `POST /api/login`; on success, navigate to `/`
+- [x] Wire logout button to `POST /api/logout`; on success, navigate to `/login`
+- [x] Backend unit tests: login success, login failure (wrong credentials), logout, protected route without session
+- [x] Frontend unit tests: login form renders, shows error on bad credentials
+- [x] E2E test: full login → board visible → logout → redirected to login
 
 ### Success criteria
 - `GET /` without a session redirects to the login page

@@ -2,7 +2,7 @@
 
 ## What this is
 
-A pure frontend demo of the Kanban board — no backend, no auth, no persistence. All state lives in React memory and resets on page reload. This will be wired to the backend API in Part 7.
+The Kanban board UI, exported as static files and served by the FastAPI backend. Login is wired to the backend (Part 4); board state still lives in React memory and resets on page reload until Part 7 wires it to the API.
 
 ## Stack
 
@@ -18,7 +18,8 @@ A pure frontend demo of the Kanban board — no backend, no auth, no persistence
 src/
   app/
     layout.tsx          root layout, loads Google Fonts (Space Grotesk display, Manrope body)
-    page.tsx            renders <KanbanBoard />
+    page.tsx            auth guard: checks /api/me, redirects to /login or renders <KanbanBoard onLogout>
+    login/page.tsx      login form; posts to /api/login and navigates to / on success
     globals.css         CSS variables for the color scheme + Tailwind import
   components/
     KanbanBoard.tsx     top-level stateful component; owns all board state and handlers
@@ -29,11 +30,14 @@ src/
   lib/
     kanban.ts           types (Card, Column, BoardData), initialData, moveCard, createId
     kanban.test.ts      unit tests for moveCard
+    auth.ts             login, logout, isAuthenticated fetch helpers
   test/
     setup.ts            Vitest setup (extends jest-dom matchers)
     vitest.d.ts         type augmentation for jest-dom
 tests/
-  kanban.spec.ts        Playwright E2E tests
+  auth.spec.ts          E2E: redirect to login, bad credentials, login and logout
+  kanban.spec.ts        E2E: board behavior (signs in first)
+  helpers.ts            signIn helper shared by E2E specs
 ```
 
 ## Data model
@@ -75,15 +79,15 @@ Always use these variables — never hardcode hex values.
 ## Tests
 
 Run unit tests: `npm run test:unit` (Vitest)
-Run E2E tests: `npm run test:e2e` (Playwright, requires the dev server or built app running)
+Run E2E tests: `npm run test:e2e` (Playwright against the Docker container on port 8000; run `./scripts/start.sh` first so it serves the current code)
 Run all: `npm run test:all`
 
 Unit tests use `jsdom` environment (configured in `vitest.config.ts`). `data-testid` attributes are present on columns (`column-{id}`) and cards (`card-{id}`) for test targeting.
 
 ## Notes for agents
 
-- This is currently a frontend-only demo. Do not add API calls here until Part 7 instructs it.
-- When adding a login page (Part 4), add it as `src/app/login/page.tsx` — do not modify `page.tsx` until auth is wired.
+- `next.config.ts` sets `trailingSlash: true` so `/login` exports as `login/index.html`; FastAPI's `StaticFiles` does not map `/login` to `login.html`.
+- Next.js renders a hidden `role="alert"` route announcer, so E2E tests should not select by `getByRole("alert")` alone.
 - When switching to static export (Part 3), set `output: 'export'` in `next.config.ts`. This disables API routes and server components — keep everything client-side (`"use client"`).
 - The `initialData` in `kanban.ts` is replaced by a real API call in Part 7; do not remove it before then.
 
