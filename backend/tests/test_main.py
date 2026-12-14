@@ -11,7 +11,8 @@ def test_hello_returns_ok():
     assert response.json() == {"message": "hello"}
 
 
-def test_root_returns_html():
+def test_root_returns_kanban_board():
     response = client.get("/")
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
+    assert "Kanban Studio" in response.text

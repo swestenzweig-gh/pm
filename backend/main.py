@@ -13,6 +13,6 @@ def hello():
 
 app.mount(
     "/",
-    StaticFiles(directory=Path(__file__).parent / "static", html=True),
+    StaticFiles(directory=Path(__file__).parent / "static", html=True, check_dir=False),
     name="static",
 )
