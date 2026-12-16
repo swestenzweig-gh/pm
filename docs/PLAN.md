@@ -92,10 +92,10 @@ Users must log in with hardcoded credentials (`user` / `password`) to access the
 Propose a SQLite schema, document it, and get user sign-off before any database code is written.
 
 ### Tasks
-- [ ] Design SQLite schema supporting: users, boards (one per user for MVP), columns (ordered), cards (ordered within column, with title and details)
-- [ ] Save schema as `docs/schema.json` (table definitions with column names, types, constraints)
-- [ ] Write `docs/DATABASE.md` explaining the schema, relationships, and migration approach
-- [ ] Present schema to user for explicit sign-off
+- [x] Design SQLite schema supporting: users, boards (one per user for MVP), columns (ordered), cards (ordered within column, with title and details)
+- [x] Save schema as `docs/schema.json` (table definitions with column names, types, constraints)
+- [x] Write `docs/DATABASE.md` explaining the schema, relationships, and migration approach
+- [x] Present schema to user for explicit sign-off
 
 ### Success criteria
 - Schema supports multiple users (future-proofed)

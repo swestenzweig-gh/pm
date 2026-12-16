@@ -1,0 +1,53 @@
+{
+  "database": "SQLite",
+  "schema_version": 1,
+  "pragmas": {
+    "foreign_keys": "ON (set on every connection; SQLite defaults it to OFF)",
+    "user_version": 1
+  },
+  "tables": {
+    "users": {
+      "columns": {
+        "id": { "type": "INTEGER", "constraints": ["PRIMARY KEY"] },
+        "username": { "type": "TEXT", "constraints": ["NOT NULL", "UNIQUE"] }
+      }
+    },
+    "boards": {
+      "columns": {
+        "id": { "type": "INTEGER", "constraints": ["PRIMARY KEY"] },
+        "user_id": {
+          "type": "INTEGER",
+          "constraints": ["NOT NULL", "UNIQUE", "REFERENCES users(id) ON DELETE CASCADE"]
+        }
+      },
+      "notes": "UNIQUE(user_id) enforces one board per user for the MVP."
+    },
+    "columns": {
+      "columns": {
+        "id": { "type": "INTEGER", "constraints": ["PRIMARY KEY"] },
+        "board_id": {
+          "type": "INTEGER",
+          "constraints": ["NOT NULL", "REFERENCES boards(id) ON DELETE CASCADE"]
+        },
+        "title": { "type": "TEXT", "constraints": ["NOT NULL"] },
+        "position": { "type": "INTEGER", "constraints": ["NOT NULL"] }
+      },
+      "table_constraints": ["UNIQUE (board_id, position)"],
+      "notes": "position is 0-based left-to-right order. Columns are fixed: created by the seed, renamed but never added, removed, or reordered."
+    },
+    "cards": {
+      "columns": {
+        "id": { "type": "INTEGER", "constraints": ["PRIMARY KEY"] },
+        "column_id": {
+          "type": "INTEGER",
+          "constraints": ["NOT NULL", "REFERENCES columns(id) ON DELETE CASCADE"]
+        },
+        "title": { "type": "TEXT", "constraints": ["NOT NULL"] },
+        "details": { "type": "TEXT", "constraints": ["NOT NULL", "DEFAULT ''"] },
+        "position": { "type": "INTEGER", "constraints": ["NOT NULL"] }
+      },
+      "indexes": ["cards_column_position ON cards (column_id, position)"],
+      "notes": "position is 0-based top-to-bottom order within the column, kept contiguous by the API. Not UNIQUE because SQLite cannot defer unique checks, which would break shifting positions during a move."
+    }
+  }
+}
